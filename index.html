@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>動画づくりの方針まとめ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f1ec;
+        --card: #ffffff;
+        --ink: #23201c;
+        --ink-soft: #5c564e;
+        --line: #e7e0d5;
+        --rose: #d93a63;
+        --rose-soft: #fdf0f3;
+        --rose-line: #f3c3d0;
+        --slate: #4a6b7c;
+        --slate-soft: #eef3f5;
+        --gold: #b07d2b;
+        --gold-soft: #fbf4e4;
+        --shadow: 0 2px 14px rgba(60, 45, 30, 0.07);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171512;
+          --card: #23201c;
+          --ink: #f2ede6;
+          --ink-soft: #b8b0a4;
+          --line: #3a352e;
+          --rose: #f06a8a;
+          --rose-soft: #33202a;
+          --rose-line: #5c3444;
+          --slate: #8fb4c4;
+          --slate-soft: #22303a;
+          --gold: #d9a84e;
+          --gold-soft: #332a18;
+          --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+        font-size: 17px;
+        line-height: 1.85;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 36px 18px 56px;
+      }
+      /* ---------- Title ---------- */
+      .doc-title {
+        font-size: 27px;
+        font-weight: 900;
+        line-height: 1.45;
+        letter-spacing: 0.01em;
+        margin: 6px 2px 8px;
+      }
+      .doc-lead {
+        margin: 0 2px 34px;
+        color: var(--ink-soft);
+        font-size: 15px;
+      }
+      /* ---------- Section labels ---------- */
+      .section-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 40px 2px 16px;
+        font-size: 21px;
+        font-weight: 900;
+      }
+      .section-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+      .section-label:first-of-type { margin-top: 8px; }
+      /* ---------- Cards ---------- */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 24px 22px;
+        margin-bottom: 18px;
+      }
+      .card h2 {
+        font-size: 20px;
+        font-weight: 900;
+        line-height: 1.5;
+        margin: 0 0 14px;
+      }
+      .card p { margin: 0 0 10px; }
+      .card p:last-child { margin-bottom: 0; }
+      .plain-intro {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 2px 18px;
+      }
+      .verdict {
+        margin-top: 16px !important;
+        padding-top: 14px;
+        border-top: 1px dashed var(--line);
+        font-weight: 700;
+      }
+      /* 役立つ型 */
+      .card-info h2 { color: var(--slate); }
+      /* 素敵型：主役のカード */
+      .card-heart {
+        background: var(--rose-soft);
+        border: 1.5px solid var(--rose-line);
+      }
+      .card-heart h2 { color: var(--rose); }
+      .card-heart .verdict {
+        border-top-color: var(--rose-line);
+        color: var(--rose);
+        font-size: 19px;
+      }
+      .card-info .verdict { color: var(--ink-soft); }
+      /* 参考動画リンク */
+      .ref-link {
+        color: var(--slate);
+        font-size: 14px;
+        word-break: break-all;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        display: inline;
+        padding: 2px 0;
+      }
+      .card-heart .ref-link { color: var(--rose); }
+      .ref-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        min-height: 44px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1.5px solid var(--slate);
+        color: var(--slate);
+        background: transparent;
+      }
+      .card-heart .ref-btn {
+        border-color: var(--rose);
+        color: #fff;
+        background: var(--rose);
+      }
+      @media (prefers-color-scheme: dark) {
+        .card-heart .ref-btn { color: #1d1216; }
+      }
+      /* 頭と心の違い */
+      .vs-block {
+        border-radius: 14px;
+        padding: 18px 18px 8px;
+        margin-bottom: 14px;
+      }
+      .vs-block:last-child { margin-bottom: 0; }
+      .vs-head { background: var(--slate-soft); }
+      .vs-heart { background: var(--rose-soft); }
+      .vs-block .vs-title {
+        font-weight: 900;
+        font-size: 17px;
+        margin-bottom: 8px;
+      }
+      .vs-head .vs-title { color: var(--slate); }
+      .vs-heart .vs-title { color: var(--rose); }
+      .vs-block p { margin: 0 0 8px; }
+      /* テーマ */
+      .theme-card {
+        text-align: center;
+        padding: 34px 22px 30px;
+        background: var(--card);
+        border: 1.5px solid var(--rose-line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        margin-bottom: 18px;
+      }
+      .theme-card .theme-label {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        letter-spacing: 0.12em;
+        margin: 0 0 10px;
+      }
+      .theme-card .theme-word {
+        font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+        font-size: 26px;
+        font-weight: 900;
+        line-height: 1.5;
+        margin: 0;
+        color: var(--rose);
+      }
+      .theme-card .theme-notes {
+        margin: 18px 0 0;
+        padding-top: 16px;
+        border-top: 1px dashed var(--rose-line);
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.9;
+      }
+      .theme-card .theme-notes p { margin: 0; }
+      /* リスト */
+      ul.dot-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul.dot-list li {
+        position: relative;
+        padding-left: 1.15em;
+        margin-bottom: 10px;
+      }
+      ul.dot-list li:last-child { margin-bottom: 0; }
+      ul.dot-list li::before {
+        content: "・";
+        position: absolute;
+        left: 0;
+        font-weight: 700;
+        color: var(--rose);
+      }
+      .card-info-list li::before { color: var(--slate); }
+      /* 配分バー */
+      .ratio {
+        margin-top: 18px;
+      }
+      .ratio-bar {
+        display: flex;
+        height: 34px;
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 14px;
+        font-weight: 900;
+        color: #fff;
+      }
+      .ratio-suteki {
+        flex: 7;
+        background: var(--rose);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ratio-yakudatsu {
+        flex: 3;
+        background: var(--slate);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ratio-caption {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--ink-soft);
+        text-align: center;
+      }
+      /* 立ち位置：結論カード */
+      .card-flag {
+        background: var(--gold-soft);
+        border: 1.5px solid var(--gold);
+      }
+      .card-flag h2 { color: var(--gold); }
+      .card-flag .verdict {
+        border-top-color: var(--gold);
+        color: var(--gold);
+        font-size: 20px;
+        font-weight: 900;
+      }
+      .blank-line {
+        font-weight: 900;
+        font-size: 19px;
+      }
+      footer {
+        margin-top: 36px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 13px;
+      }
+      @media (max-width: 420px) {
+        body { font-size: 16.5px; }
+        .wrap { padding: 28px 14px 48px; }
+        .card { padding: 22px 18px; }
+        .theme-card .theme-word { font-size: 23px; }
+        .doc-title { font-size: 25px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1 class="doc-title">🎬 動画づくりの方針まとめ</h1>
+
+      <!-- ============ 前提 ============ -->
+      <div class="section-label">・前提</div>
+      <p class="plain-intro">動画には2タイプある</p>
+
+      <section class="card card-info">
+        <h2>🧠 役立つ型</h2>
+        <p>運賃・待ち時間・時刻など情報が全部入りの <a class="ref-link" href="https://www.instagram.com/reel/DgChAlJzEGi/" target="_blank" rel="noopener">https://www.instagram.com/reel/DgChAlJzEGi/</a> のような動画</p>
+        <p>頭に届く動画</p>
+        <p>保存されて計画に使われる</p>
+        <a class="ref-btn" href="https://www.instagram.com/reel/DgChAlJzEGi/" target="_blank" rel="noopener">▶ 参考動画を見る（Instagram）</a>
+        <p class="verdict">→ 役立つけど、作りたいのはこれじゃない</p>
+      </section>
+
+      <section class="card card-heart">
+        <h2>💗 素敵型</h2>
+        <p>3歳の子が振り返って手を振るだけの <a class="ref-link" href="https://www.instagram.com/reel/DctPf2fRt8U/" target="_blank" rel="noopener">https://www.instagram.com/reel/DctPf2fRt8U/</a> のような動画</p>
+        <p>説明なし、テロップは「えらい」のみ</p>
+        <p>胸に届く動画</p>
+        <p>フォロワー約1000人で1.7万いいね</p>
+        <a class="ref-btn" href="https://www.instagram.com/reel/DctPf2fRt8U/" target="_blank" rel="noopener">▶ 参考動画を見る（Instagram）</a>
+        <p class="verdict">→ 作りたいのはこっち</p>
+      </section>
+
+      <section class="card">
+        <h2>🧠💗 頭と心の違い</h2>
+        <div class="vs-block vs-head">
+          <p class="vs-title">頭に届く＝「なるほど、便利」と思う</p>
+          <p>知って得した気持ち</p>
+          <p>だから保存して終わる</p>
+        </div>
+        <div class="vs-block vs-heart">
+          <p class="vs-title">心に届く＝「素敵だな」と感じる</p>
+          <p>理由はなくても動きたくなる気持ち</p>
+          <p>だから「うちも行きたい」になる</p>
+          <p>行きたい、だけじゃない</p>
+          <p>「うちも、こんな時間を過ごしたい」になる</p>
+        </div>
+      </section>
+
+      <!-- ============ 方針 ============ -->
+      <div class="section-label">・方針</div>
+
+      <section class="theme-card">
+        <p class="theme-label">テーマ</p>
+        <p class="theme-word">「親子が行きたくなる、やりたくなる」</p>
+        <div class="theme-notes">
+          <p>動画を見た親子が「行きたい」「やりたい」と思う</p>
+          <p>行き先だけじゃない。体験も、過ごす時間も</p>
+          <p>その気持ちが大事</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>✨ 作りたい形</h2>
+        <ul class="dot-list">
+          <li>場所でも、体験でも、佳奈とじんぺいの自然な姿と家族の時間を残す</li>
+          <li>情報は少し、主役は感情</li>
+          <li>見た親が「うちも行きたい」「うちもやりたい」と思う</li>
+          <li>ホテルやお店、体験の場から「うちも撮ってほしい」と声がかかる状態が理想</li>
+          <li>主役は佳奈とじんぺい</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>⏳ 当面の進め方</h2>
+        <ul class="dot-list">
+          <li>基本は、素敵を優先でいく</li>
+          <li>足りない部分だけ、役立つで補うイメージ</li>
+          <li>配分は素敵7：役立つ3ぐらい</li>
+        </ul>
+        <div class="ratio" aria-hidden="true">
+          <div class="ratio-bar">
+            <div class="ratio-suteki">素敵 7</div>
+            <div class="ratio-yakudatsu">役立つ 3</div>
+          </div>
+          <p class="ratio-caption">素敵7：役立つ3</p>
+        </div>
+      </section>
+
+      <section class="card card-flag">
+        <h2>🚩 立ち位置</h2>
+        <p>日本では、「母＋0歳の赤ちゃん×素敵7：役立つ3」を看板にした専業は見つからなかった</p>
+        <p class="blank-line">この空白は実在する</p>
+        <p class="verdict">→ その席を取りにいく</p>
+      </section>
+    </main>
+  </body>
+</html>
